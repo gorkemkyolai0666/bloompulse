@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 100% 98%;
+    --foreground: 158 28% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 158 28% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 158 28% 14%;
+    --primary: 158 34% 27%;
+    --primary-foreground: 40 100% 98%;
+    --secondary: 350 45% 78%;
+    --secondary-foreground: 158 28% 14%;
+    --muted: 40 30% 94%;
+    --muted-foreground: 158 12% 42%;
+    --accent: 350 45% 78%;
+    --accent-foreground: 158 28% 14%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 35% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 80% 48%;
+    --warning-foreground: 158 28% 14%;
+    --moss: 158 34% 27%;
+    --blush: 350 45% 78%;
+    --ivory: 40 100% 98%;
+    --forest: 158 28% 14%;
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 158 34% 27%;
+    --radius: 20px;
+  }
+
+  .dark {
+    --background: 158 22% 8%;
+    --foreground: 40 40% 96%;
+    --card: 158 18% 12%;
+    --card-foreground: 40 40% 96%;
+    --popover: 158 18% 12%;
+    --popover-foreground: 40 40% 96%;
+    --primary: 158 30% 42%;
+    --primary-foreground: 158 22% 8%;
+    --secondary: 350 35% 55%;
+    --secondary-foreground: 40 40% 96%;
+    --muted: 158 14% 18%;
+    --muted-foreground: 40 15% 65%;
+    --accent: 350 35% 55%;
+    --accent-foreground: 40 40% 96%;
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 35% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 75% 50%;
+    --warning-foreground: 158 22% 8%;
+    --border: 158 12% 22%;
+    --input: 158 12% 22%;
+    --ring: 158 30% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .bp-botanical-bg {
+    background:
+      radial-gradient(ellipse at 0% 50%, hsl(var(--blush) / 0.25) 0%, transparent 45%),
+      radial-gradient(ellipse at 100% 0%, hsl(var(--moss) / 0.08) 0%, transparent 50%),
+      hsl(var(--background));
+  }
+
+  .bp-sidebar-link {
+    @apply flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-muted-foreground transition-all hover:bg-muted/80 hover:text-foreground;
+  }
+
+  .bp-sidebar-link[data-active='true'] {
+    @apply bg-primary text-primary-foreground shadow-sm hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .bp-card {
+    @apply rounded-[var(--radius)] border border-border/50 bg-card p-5 shadow-sm transition-shadow hover:shadow-md;
+  }
+
+  .bp-stat-value {
+    @apply font-display text-3xl tracking-tight text-foreground;
+  }
+
+  .bp-petal-accent {
+    @apply pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-secondary/30 blur-2xl;
+  }
+}
